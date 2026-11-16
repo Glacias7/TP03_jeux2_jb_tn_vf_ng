@@ -2,15 +2,8 @@ using UnityEngine;
 
 public class CreditsController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void OnReturnButtonClicked()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Finder.AppController.LoadMainMenu();
     }
 }
