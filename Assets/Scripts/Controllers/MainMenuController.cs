@@ -2,15 +2,14 @@ using UnityEngine;
 
 public class MainMenuController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void OnPlayButtonClicked()
     {
-        
+        //TODO
+        //Ajouter la fonction pour charger le premier niveau.
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnExitButtonClicked()
     {
-        
+        Finder.AppController.Exit();
     }
 }
