@@ -30,10 +30,20 @@ public class Player : MonoBehaviour
         var lookInput = look.action.ReadValue<Vector2>();
         var rotation = rigidbody.rotation;
 
-        //https://gamedevbeginner.com/how-to-convert-the-mouse-position-to-world-space-in-unity-2d-3d/
-        var worldPosition = Camera.main.ScreenToWorldPoint(lookInput);
+        //https://docs.unity3d.com/Packages/com.unity.inputsystem@1.0/manual/HowDoI.html
+        if (Gamepad.all.Count > 0)
+        {
+            // Rotate with gamepad
+            rotation = Mathf.Atan2(lookInput.y, lookInput.x);
+        }
+        else
+        {
+            // Rotate with mouse
+            //https://gamedevbeginner.com/how-to-convert-the-mouse-position-to-world-space-in-unity-2d-3d/
+            var worldPosition = Camera.main.ScreenToWorldPoint(lookInput);
+            rotation = Mathf.Atan2(worldPosition.y - rigidbody.position.y, worldPosition.x - rigidbody.position.x);
+        }
 
-        rotation = Mathf.Atan2(worldPosition.y - rigidbody.position.y, worldPosition.x - rigidbody.position.x);
         rotation = rotation * Mathf.Rad2Deg;
 
         rigidbody.rotation = rotation;
