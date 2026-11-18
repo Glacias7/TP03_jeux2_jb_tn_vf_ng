@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: f8afcad6f4bfb4e4ab031f13aab7abf1
+=======
+guid: 665b901a6e31b92488cc5db78b454dd8
+>>>>>>> dev
 TextureImporter:
   internalIDToNameTable:
   - first:
