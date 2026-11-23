@@ -3,7 +3,7 @@
 public class ObjectPools : MonoBehaviour
 {
     [Header("Entities")]
-    
+    [SerializeField] private ObjectPool bullet;
 
     [Header("Fx")]
     
@@ -22,11 +22,11 @@ public class ObjectPools : MonoBehaviour
     }
 
     // Entities
-    
+    public static ObjectPool Bullet => Instance.bullet;
 
     // Fx
-    
+
 
     // Collectibles
-    
+
 }
