@@ -4,8 +4,8 @@ namespace StateMachine
 {
     public interface IEnemyState
     {
-        public void Start();
+        public void Enter();
         public void Update();
-        public void End();
+        public void Exit();
     }
 }
