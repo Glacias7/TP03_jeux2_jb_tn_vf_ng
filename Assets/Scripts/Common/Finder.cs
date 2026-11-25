@@ -2,6 +2,17 @@ using UnityEngine;
 
 public class Finder
 {
+    private static ObjectPools objectPools;
+    public static ObjectPools ObjectPools
+    {
+        get
+        {
+            if (objectPools == null)
+                objectPools = GetWithTag<ObjectPools>("GameController");
+            return objectPools;
+        }
+    }
+
     private static AppController appController;
     public static AppController AppController
     {

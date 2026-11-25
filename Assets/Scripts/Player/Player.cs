@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
@@ -11,18 +12,24 @@ public class Player : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference look;
+    [SerializeField] private InputActionReference shootBulletAction;
 
     private Rigidbody2D rigidbody;
+    private GameObject projectileSpawnPoint;
 
     private void Awake()
     {
         rigidbody = GetComponent<Rigidbody2D>();
+        projectileSpawnPoint = GameObject.Find("ProjectileSpawnPoint");
     }
 
     private void Update()
     {
         UpdatePlayerLook();
         UpdatePlayerMove();
+
+        if (shootBulletAction.action.triggered)
+            ObjectPools.Bullet.Place(projectileSpawnPoint.transform.position, projectileSpawnPoint.transform.rotation);
     }
 
     void UpdatePlayerLook()
