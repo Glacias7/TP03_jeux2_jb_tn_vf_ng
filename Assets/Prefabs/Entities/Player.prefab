@@ -82,6 +82,7 @@ MonoBehaviour:
   moveSpeed: 5
   move: {fileID: 2494539824203073178, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   look: {fileID: -9039939222985478481, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  shootBulletAction: {fileID: 1677334683490452855, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!212 &8645179670257905439
 SpriteRenderer:
   serializedVersion: 3
@@ -127,8 +128,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -374524099
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1584782608250813697, guid: 665b901a6e31b92488cc5db78b454dd8, type: 3}
@@ -203,5 +204,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.08, y: 0}
+  m_Offset: {x: 0, y: 0}
   m_Radius: 0.235
