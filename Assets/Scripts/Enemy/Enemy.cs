@@ -10,39 +10,30 @@ public class Enemy : MonoBehaviour
     //Behaviour
     [SerializeField] private string currentState;
     [SerializeField] private float maxPatrolDistance;
+    [SerializeField] private float speed;
+    [SerializeField] private float accel;
+    [SerializeField] public float patrolWaitTime;
+    
     private NavMeshAgent navAgent;
     private Stack<IEnemyState> stateStack;
 
-    void Start()
-    {
-        var agent = GetComponent<NavMeshAgent>();
-        agent.updateRotation = false;
-        agent.updateUpAxis = false;
-    }
-
     private void Awake()
     {
+        navAgent = GetComponent<NavMeshAgent>();
+        navAgent.updateRotation = false;
+        navAgent.updateUpAxis = false;
+        navAgent.speed = speed;
+        navAgent.acceleration = accel;
+        
         stateStack = new Stack<IEnemyState>();
         stateStack.Push(new EnemyPatrolState(this));
+        stateStack.Peek().Enter();
     }
 
     private void Update()
     {
         currentState = stateStack.Peek().ToString();
         stateStack.Peek().Update();
-    }
-
-    public void NavigateTo(Vector2 destination)
-    {
-        IEnumerator Routine()
-        {
-            // The NavMeshAgent needs time to initialize. Wait for it to be ready before issuing a command.
-            while (!navAgent.isOnNavMesh) yield return null;
-            // Issue the navigate command.
-            navAgent.SetDestination(destination);
-        }
-
-        StartCoroutine(Routine());
     }
 
     //https://www.reddit.com/r/Unity3D/comments/2vatyd/methods_of_returning_a_random_position_on_a/
@@ -52,10 +43,15 @@ public class Enemy : MonoBehaviour
         direction += (Vector2)transform.position;
 
         NavMeshHit hit;
-        NavMesh.SamplePosition(direction, out hit, Random.Range(0f, maxPatrolDistance), 1);
-
-        Vector3 destination = hit.position;
-
-        navAgent.SetDestination(destination);
+        if (NavMesh.SamplePosition(direction, out hit, Random.Range(0f, maxPatrolDistance), 1))
+        {
+            Vector3 destination = hit.position;
+            Debug.Log("Patrolling destination");
+            navAgent.SetDestination(destination);
+        }
+        else
+        {
+            Debug.Log("Patrol destination incorrect, staying put...");
+        }
     }
 }

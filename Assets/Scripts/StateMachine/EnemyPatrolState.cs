@@ -4,13 +4,15 @@ using StateMachine;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyPatrolState : MonoBehaviour, IEnemyState
+public class EnemyPatrolState: IEnemyState
 {
     private Enemy enemy;
+    private float timeUntilNextPatrol;
 
     public EnemyPatrolState(Enemy enemy)
     {
         this.enemy = enemy;
+        timeUntilNextPatrol = 0f;
     }
     
     public void Enter()
@@ -20,6 +22,12 @@ public class EnemyPatrolState : MonoBehaviour, IEnemyState
 
     public void Update()
     {
+        timeUntilNextPatrol += Time.deltaTime;
+        if (timeUntilNextPatrol >= enemy.patrolWaitTime)
+        {
+            enemy.GetRandomDestination();
+            timeUntilNextPatrol = 0f;
+        }
     }
 
     public void Exit()

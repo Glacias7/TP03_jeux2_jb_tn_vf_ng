@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2533400516478234698}
+  - component: {fileID: -983363291757379170}
   - component: {fileID: 5466190355645765774}
   - component: {fileID: 3905899306625976213}
   - component: {fileID: 1032988271650355952}
@@ -35,6 +36,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-983363291757379170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6129276531402190521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c0a6c2599101424ab7da2eded1a4114, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  currentState: 
+  maxPatrolDistance: 5
+  speed: 1
+  accel: 2
+  patrolWaitTime: 5
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -135,7 +153,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 242841665
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2925135141089432859, guid: 63d54da7bd4943843897979f0af3fdd9, type: 3}

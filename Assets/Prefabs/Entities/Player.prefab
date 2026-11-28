@@ -61,7 +61,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.9536, y: -0.29533, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 199243090723517917}
@@ -80,8 +80,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 5
-  move: {fileID: 2494539824203073178, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  look: {fileID: -9039939222985478481, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  move: {fileID: -1680190386980627800, guid: 03d6c208dbe50404384dfdae64aa833d, type: 3}
+  look: {fileID: -5630151704836100654, guid: 03d6c208dbe50404384dfdae64aa833d, type: 3}
+  shootBulletAction: {fileID: 1120369429361536294, guid: 03d6c208dbe50404384dfdae64aa833d, type: 3}
 --- !u!212 &8645179670257905439
 SpriteRenderer:
   serializedVersion: 3
@@ -128,7 +129,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 242841665
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1584782608250813697, guid: 665b901a6e31b92488cc5db78b454dd8, type: 3}
