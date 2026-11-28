@@ -9,7 +9,6 @@ public class ObjectPools : MonoBehaviour
     
 
     [Header("Collectibles")]
-    [SerializeField] private ObjectPool pickupHealth;
 
 
     private static ObjectPools instance;
