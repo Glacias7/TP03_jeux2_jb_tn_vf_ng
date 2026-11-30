@@ -22,10 +22,9 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Shot");
         //var hurtable = other.gameObject.GetComponent<IHurtable>();
         //if (hurtable != null) hurtable.Hurt(damage);
 
-        //ObjectPools.Bullet.Release(this);
+        ObjectPools.Bullet.Release(this);
     }
 }
