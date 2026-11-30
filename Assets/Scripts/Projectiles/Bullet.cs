@@ -28,14 +28,6 @@ public class Bullet : MonoBehaviour
         //if (hurtable != null) hurtable.Hurt(damage);
 
         ObjectPools.Bullet.Release(this);
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (GetComponent<Player>() == null)
-        {
-            Instantiate(impactPrefab, transform.position, Quaternion.identity);
-            ObjectPools.Bullet.Release(this);
-        }
+        Instantiate(impactPrefab, transform.position, Quaternion.identity);
     }
 }
