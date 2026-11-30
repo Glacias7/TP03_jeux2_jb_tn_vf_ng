@@ -9,7 +9,7 @@ public class ObjectPools : MonoBehaviour
     
 
     [Header("Collectibles")]
-    
+
 
     private static ObjectPools instance;
     private static ObjectPools Instance
