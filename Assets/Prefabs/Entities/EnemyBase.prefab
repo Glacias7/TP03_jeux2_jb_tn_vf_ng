@@ -50,9 +50,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   currentState: 
   maxPatrolDistance: 5
-  speed: 1
-  accel: 2
   patrolWaitTime: 5
+  initialSpeed: 1
+  initialAccel: 1
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
   m_ObjectHideFlags: 0
