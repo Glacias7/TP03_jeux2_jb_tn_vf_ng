@@ -44,11 +44,17 @@ TagManager:
   - name: Background
     uniqueID: 608056351
     locked: 0
-  - name: Foreground bottom
-    uniqueID: 1238922561
+  - name: Background 1
+    uniqueID: 2673994263
     locked: 0
   - name: Foreground
+    uniqueID: 1238922561
+    locked: 0
+  - name: Foreground 1
     uniqueID: 3920443197
+    locked: 0
+  - name: Foreground 2
+    uniqueID: 1705518393
     locked: 0
   - name: Player
     uniqueID: 3678790567
