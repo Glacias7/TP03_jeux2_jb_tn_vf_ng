@@ -183,17 +183,6 @@
                 },
                 {
                     "name": "",
-                    "id": "b06ad556-032f-4a0a-82b3-e1e6e54bcb5c",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Projectile",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "cbdca6dc-0e0a-4939-9dce-773187e41670",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
@@ -209,7 +198,7 @@
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Projectile",
                     "isComposite": false,
                     "isPartOfComposite": false
