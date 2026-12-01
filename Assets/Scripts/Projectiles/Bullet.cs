@@ -28,6 +28,6 @@ public class Bullet : MonoBehaviour
         //if (hurtable != null) hurtable.Hurt(damage);
 
         ObjectPools.Bullet.Release(this);
-        Instantiate(impactPrefab, transform.position, Quaternion.identity);
+        ObjectPools.BulletImpact.Place(transform.position);
     }
 }

@@ -6,7 +6,7 @@ public class ObjectPools : MonoBehaviour
     [SerializeField] private ObjectPool bullet;
 
     [Header("Fx")]
-    
+    [SerializeField] private ObjectPool bulletImpact;
 
     [Header("Collectibles")]
 
@@ -25,7 +25,7 @@ public class ObjectPools : MonoBehaviour
     public static ObjectPool Bullet => Instance.bullet;
 
     // Fx
-
+    public static ObjectPool BulletImpact => Instance.bulletImpact;
 
     // Collectibles
 
