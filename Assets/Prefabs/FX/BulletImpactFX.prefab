@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 462175210760696231}
   - component: {fileID: 6750242326005873599}
   m_Layer: 0
-  m_Name: BulletImpact
+  m_Name: BulletImpactFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1033edecfee634389718cb786d04ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletImpactController
+  animationClip: {fileID: 7400000, guid: c592e76740fe63b48b3e717f94421e0f, type: 2}
 --- !u!95 &462175210760696231
 Animator:
   serializedVersion: 7

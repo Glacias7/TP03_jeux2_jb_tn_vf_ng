@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class BulletImpactController : MonoBehaviour
 {
+    [SerializeField] private AnimationClip animationClip;
+
     private Animator animator;
     private float animationLength;
 
@@ -15,7 +17,7 @@ public class BulletImpactController : MonoBehaviour
 
     private void OnEnable()
     {
-        animator.Play("BulletImpactAnimation");
+        animator.Play(animationClip.name);
         StartCoroutine(ReleaseAnimation());
     }
 
@@ -23,6 +25,6 @@ public class BulletImpactController : MonoBehaviour
     {
         yield return new WaitForSeconds(animationLength);
 
-        ObjectPools.BulletImpact.Release(this);
+        ObjectPools.BulletImpactFX.Release(this);
     }
 }
