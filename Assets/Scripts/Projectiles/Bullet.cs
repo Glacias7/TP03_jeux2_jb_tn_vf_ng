@@ -31,7 +31,6 @@ public class Bullet : MonoBehaviour
         //}
 
         ObjectPools.Bullet.Release(this);
-        ObjectPools.BulletImpact.Place(transform.position, transform.rotation);
-        //ObjectPools.BloodImpact.Place(transform.position, transform.rotation);
+        ObjectPools.BulletImpactFX.Place(transform.position, transform.rotation);
     }
 }

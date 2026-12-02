@@ -25,6 +25,6 @@ public class BulletImpactController : MonoBehaviour
     {
         yield return new WaitForSeconds(animationLength);
 
-        ObjectPools.BulletImpact.Release(this);
+        ObjectPools.BulletImpactFX.Release(this);
     }
 }
