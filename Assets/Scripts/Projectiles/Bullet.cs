@@ -8,6 +8,8 @@ public class Bullet : MonoBehaviour
     [Header("Dégâts")]
     [SerializeField] private int damage = 1;
 
+    [SerializeField] private GameObject impactPrefab;
+
     private Rigidbody2D rigidbody;
 
     private void Awake()
@@ -26,5 +28,6 @@ public class Bullet : MonoBehaviour
         //if (hurtable != null) hurtable.Hurt(damage);
 
         ObjectPools.Bullet.Release(this);
+        ObjectPools.BulletImpact.Place(transform.position);
     }
 }

@@ -81,8 +81,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -374524099
-  m_SortingLayer: 3
+  m_SortingLayerID: -616176729
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7564872600420027355, guid: 92ada1113a7cd274fa5be7b855909a03, type: 3}
@@ -137,6 +137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 10
   damage: 1
+  impactPrefab: {fileID: 4380467414578359254, guid: a2cb408d10dd2a1469c3ea13249dfd9e, type: 3}
 --- !u!61 &9091864171273065411
 BoxCollider2D:
   m_ObjectHideFlags: 0
