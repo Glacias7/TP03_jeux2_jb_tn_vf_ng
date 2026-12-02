@@ -64,11 +64,18 @@ public class Enemy : MonoBehaviour
         {
             Vector3 destination = hit.position;
             navAgent.SetDestination(destination);
-            Debug.Log("Patrolling destination");
         }
-        else
-        {
-            Debug.Log("Patrol destination incorrect, staying put...");
-        }
+    }
+
+    public void detectPlayer()
+    {
+        Vector2 playerPosition = GameObject.Find("Player").transform.localPosition;
+        Vector2 direction = playerPosition - (Vector2)transform.position;
+        Debug.DrawRay(transform.position, direction, Color.red);
+    }
+
+    public void ClearNavAgentPath()
+    {
+        navAgent.ResetPath();
     }
 }

@@ -28,10 +28,11 @@ public class EnemyPatrolState: IEnemyState
             enemy.GetRandomDestination();
             timeUntilNextPatrol = 0f;
         }
+        enemy.detectPlayer();
     }
 
     public void Exit()
     {
-        throw new System.NotImplementedException();
+        enemy.ClearNavAgentPath();
     }
 }
