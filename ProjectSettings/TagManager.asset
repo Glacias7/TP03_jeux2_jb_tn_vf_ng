@@ -41,17 +41,14 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Background
-    uniqueID: 608056351
+  - name: Ground
+    uniqueID: 1517646291
     locked: 0
-  - name: Background 1
-    uniqueID: 2673994263
+  - name: Wall
+    uniqueID: 278931501
     locked: 0
-  - name: Foreground
-    uniqueID: 1238922561
-    locked: 0
-  - name: Foreground 1
-    uniqueID: 3920443197
+  - name: Character
+    uniqueID: 242841665
     locked: 0
   - name: Foreground 2
     uniqueID: 1705518393

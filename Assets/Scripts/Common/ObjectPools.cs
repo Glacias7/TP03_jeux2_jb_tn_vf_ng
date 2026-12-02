@@ -5,8 +5,10 @@ public class ObjectPools : MonoBehaviour
     [Header("Entities")]
     [SerializeField] private ObjectPool bullet;
 
-    [Header("Fx")]
-    
+    [Header("VFX")]
+    [SerializeField] private ObjectPool bulletImpactFX;
+    [SerializeField] private ObjectPool bloodImpactFX;
+    [SerializeField] private ObjectPool explosionFX;
 
     [Header("Collectibles")]
 
@@ -25,7 +27,9 @@ public class ObjectPools : MonoBehaviour
     public static ObjectPool Bullet => Instance.bullet;
 
     // Fx
-
+    public static ObjectPool BulletImpactFX => Instance.bulletImpactFX;
+    public static ObjectPool BloodImpactFX => Instance.bloodImpactFX;
+    public static ObjectPool ExplosionFX => Instance.explosionFX;
 
     // Collectibles
 
