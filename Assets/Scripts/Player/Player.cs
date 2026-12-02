@@ -1,25 +1,38 @@
-using System;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 public class Player : MonoBehaviour
 {
     [Header("Stats")]
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private int bullets = 10;
 
     [Header("Inputs")]
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference look;
     [SerializeField] private InputActionReference shootBulletAction;
 
+    [Header("Sprites")]
+    [SerializeField] Sprite loadedGun;
+    [SerializeField] Sprite loadingGun;
+
+    [Header("Sons")]
+    [SerializeField] private AudioClip reloadClip;
+    private AudioSource audioSource;
+
+    private bool isReloading = false;
+    private int bulletsAvailable;
     private Rigidbody2D rigidbody;
     private GameObject projectileSpawnPoint;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
+        bulletsAvailable = bullets;
         rigidbody = GetComponent<Rigidbody2D>();
+        audioSource = gameObject.AddComponent<AudioSource>();
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         projectileSpawnPoint = GameObject.Find("ProjectileSpawnPoint");
     }
 
@@ -28,8 +41,16 @@ public class Player : MonoBehaviour
         UpdatePlayerLook();
         UpdatePlayerMove();
 
-        if (shootBulletAction.action.triggered)
+        if (shootBulletAction.action.triggered && bulletsAvailable > 0 && !isReloading)
+        {
+            bulletsAvailable -= 1;
             ObjectPools.Bullet.Place(projectileSpawnPoint.transform.position, projectileSpawnPoint.transform.rotation);
+        }
+
+        if (bulletsAvailable <= 0 && !isReloading)
+        {
+            Reloading();
+        }
     }
 
     void UpdatePlayerLook()
@@ -64,5 +85,23 @@ public class Player : MonoBehaviour
         velocity = moveInput * moveSpeed;
 
         rigidbody.linearVelocity = velocity;
+    }
+
+    private void Reloading()
+    {
+        IEnumerator Routine()
+        {
+            spriteRenderer.sprite = loadingGun;
+            isReloading = true;
+            audioSource.PlayOneShot(reloadClip);
+
+            yield return new WaitForSeconds(3f);
+
+            spriteRenderer.sprite = loadedGun;
+            bulletsAvailable = bullets;
+            isReloading = false;
+        }
+
+        StartCoroutine(Routine());
     }
 }
