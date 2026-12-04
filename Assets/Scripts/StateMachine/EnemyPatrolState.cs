@@ -28,7 +28,11 @@ public class EnemyPatrolState: IEnemyState
             enemy.GetRandomDestination();
             timeUntilNextPatrol = 0f;
         }
-        enemy.detectPlayer();
+
+        if (enemy.detectPlayer())
+        {
+            enemy.PushState(EnemyShootingState(enemy));
+        }
     }
 
     public void Exit()

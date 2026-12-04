@@ -2,6 +2,11 @@
 
 public class EnemyShootingState : IEnemyState
 {
+    private Enemy enemy;
+    public EnemyShootingState(Enemy enemy)
+    {
+        
+    }
     public void Enter()
     {
         throw new System.NotImplementedException();

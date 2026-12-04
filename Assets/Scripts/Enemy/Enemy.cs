@@ -11,8 +11,12 @@ public class Enemy : MonoBehaviour
     [SerializeField] private string currentState;
     [SerializeField] private float maxPatrolDistance;
     [SerializeField] public float patrolWaitTime;
+    [SerializeField] private float detectionDistance;
+    [Header("Speeds")]
     [SerializeField] private float initialSpeed;
     [SerializeField] private float initialAccel;
+    [SerializeField] private float ChaseSpeed;
+    [SerializeField] private float ChaseAccel;
     
     private NavMeshAgent navAgent;
     private Stack<IEnemyState> stateStack;
@@ -43,6 +47,12 @@ public class Enemy : MonoBehaviour
         navAgent.acceleration = 5;
     }
 
+    public void SetNavAgentPatrolSpeed()
+    {
+        navAgent.speed = initialSpeed;
+        navAgent.acceleration = initialAccel;
+    }
+
     private void FaceMovementDirection()
     {
         //Aidé par Claude.ai
@@ -66,12 +76,36 @@ public class Enemy : MonoBehaviour
             navAgent.SetDestination(destination);
         }
     }
-
-    public void detectPlayer()
+    //https://medium.com/@youngchae.depriest/detecting-objects-using-2d-raycasting-in-unity-40cfa9c79234
+    public bool detectPlayer()
     {
         Vector2 playerPosition = GameObject.Find("Player").transform.localPosition;
+        float distance = Vector2.Distance(transform.position, playerPosition);
         Vector2 direction = playerPosition - (Vector2)transform.position;
-        Debug.DrawRay(transform.position, direction, Color.red);
+        
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance, LayerMask.GetMask("Player", "Wall"));
+        Debug.Log(hit.collider.gameObject.tag);
+
+        if (hit.collider.CompareTag("Player"))
+        {
+            Debug.DrawRay(transform.position, direction, Color.red);
+            return true;
+        }
+        return false;
+    }
+    
+    public void PushState(IEnemyState state)
+    {
+        stateStack.Peek().Exit();
+        stateStack.Push(state);
+        stateStack.Peek().Enter();
+    }
+    
+    public void PopState()
+    {
+        stateStack.Peek().Exit();
+        stateStack.Pop();
+        stateStack.Peek().Enter();
     }
 
     public void ClearNavAgentPath()
