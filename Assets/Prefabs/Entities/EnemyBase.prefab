@@ -54,8 +54,9 @@ MonoBehaviour:
   detectionDistance: 5
   initialSpeed: 1
   initialAccel: 1
-  ChaseSpeed: 0
-  ChaseAccel: 0
+  ChaseSpeed: 4
+  ChaseAccel: 5
+  bulletSpeed: 1
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
   m_ObjectHideFlags: 0

@@ -17,9 +17,12 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float initialAccel;
     [SerializeField] private float ChaseSpeed;
     [SerializeField] private float ChaseAccel;
+    [Header("Bullets")]
+    [SerializeField] private float bulletSpeed;
     
     private NavMeshAgent navAgent;
     private Stack<IEnemyState> stateStack;
+    private GameObject player;
 
     private void Awake()
     {
@@ -32,6 +35,8 @@ public class Enemy : MonoBehaviour
         stateStack = new Stack<IEnemyState>();
         stateStack.Push(new EnemyPatrolState(this));
         stateStack.Peek().Enter();
+        player = GameObject.Find("Player");
+        
     }
 
     private void Update()
@@ -62,6 +67,22 @@ public class Enemy : MonoBehaviour
         float angle = Mathf.Atan2(vel.y, vel.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
+    
+    //https://discussions.unity.com/t/2d-ai-how-to-get-the-ai-to-aim-ahead-of-its-target/137441/2
+    //Vitesse de rotation avec Claude.ai
+    public void FacePlayer()
+    {
+        Vector2 targetPos = player.transform.position;
+        Vector2 targetVel = player.GetComponent<Rigidbody2D>().linearVelocity / 10;
+          
+        float distance = ((Vector3)targetPos-transform.position).magnitude;
+        Vector3 leadPos = targetPos + (distance/bulletSpeed)*targetVel;
+
+        Vector2 direction = leadPos - transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 2f);
+    }
 
     //https://www.reddit.com/r/Unity3D/comments/2vatyd/methods_of_returning_a_random_position_on_a/
     public void GetRandomDestination()
@@ -79,7 +100,7 @@ public class Enemy : MonoBehaviour
     //https://medium.com/@youngchae.depriest/detecting-objects-using-2d-raycasting-in-unity-40cfa9c79234
     public bool detectPlayer()
     {
-        Vector2 playerPosition = GameObject.Find("Player").transform.localPosition;
+        Vector2 playerPosition = player.transform.localPosition;
         float distance = Vector2.Distance(transform.position, playerPosition);
         Vector2 direction = playerPosition - (Vector2)transform.position;
         

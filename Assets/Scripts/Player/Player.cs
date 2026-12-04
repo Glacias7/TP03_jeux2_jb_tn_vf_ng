@@ -87,6 +87,11 @@ public class Player : MonoBehaviour
         rigidbody.linearVelocity = velocity;
     }
 
+    public Vector2 GetVelocity()
+    {
+        return rigidbody.linearVelocity;
+    }
+
     private void Reloading()
     {
         IEnumerator Routine()
