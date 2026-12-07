@@ -225,9 +225,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 5
+  bullets: 10
   move: {fileID: 2494539824203073178, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   look: {fileID: -9039939222985478481, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   shootBulletAction: {fileID: 1677334683490452855, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  loadedGun: {fileID: 4180521964986135262, guid: d808735d34a1d3e4cb9cb959327f818f, type: 3}
+  loadingGun: {fileID: 3616742531140706593, guid: d22151550e8388c40bb124da02ed1e7f, type: 3}
+  reloadClip: {fileID: 8300000, guid: 82f36a050ee1cfc40a4b82745d45edf4, type: 3}
 --- !u!212 &8645179670257905439
 SpriteRenderer:
   serializedVersion: 3
@@ -277,7 +281,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1584782608250813697, guid: 665b901a6e31b92488cc5db78b454dd8, type: 3}
+  m_Sprite: {fileID: 4180521964986135262, guid: d808735d34a1d3e4cb9cb959327f818f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
