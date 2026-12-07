@@ -50,7 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   currentState: 
   maxPatrolDistance: 5
-  patrolWaitTime: 5
+  patrolWaitTime: 3
+  giveUpTime: 5
   detectionDistance: 5
   initialSpeed: 1
   initialAccel: 1

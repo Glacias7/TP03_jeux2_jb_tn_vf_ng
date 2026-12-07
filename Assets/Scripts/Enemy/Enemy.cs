@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private string currentState;
     [SerializeField] private float maxPatrolDistance;
     [SerializeField] public float patrolWaitTime;
+    [SerializeField] public float giveUpTime;
     [SerializeField] private float detectionDistance;
     [Header("Speeds")]
     [SerializeField] private float initialSpeed;
@@ -23,6 +24,7 @@ public class Enemy : MonoBehaviour
     private NavMeshAgent navAgent;
     private Stack<IEnemyState> stateStack;
     private GameObject player;
+    private Rigidbody2D playerRigidBody2D;
 
     private void Awake()
     {
@@ -36,7 +38,7 @@ public class Enemy : MonoBehaviour
         stateStack.Push(new EnemyPatrolState(this));
         stateStack.Peek().Enter();
         player = GameObject.Find("Player");
-        
+        playerRigidBody2D = player.GetComponent<Rigidbody2D>();
     }
 
     private void Update()
@@ -73,7 +75,7 @@ public class Enemy : MonoBehaviour
     public void FacePlayer()
     {
         Vector2 targetPos = player.transform.position;
-        Vector2 targetVel = player.GetComponent<Rigidbody2D>().linearVelocity / 10;
+        Vector2 targetVel = playerRigidBody2D.linearVelocity / 10;
           
         float distance = ((Vector3)targetPos-transform.position).magnitude;
         Vector3 leadPos = targetPos + (distance/bulletSpeed)*targetVel;
@@ -105,7 +107,6 @@ public class Enemy : MonoBehaviour
         Vector2 direction = playerPosition - (Vector2)transform.position;
         
         RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance, LayerMask.GetMask("Player", "Wall"));
-        Debug.Log(hit.collider.gameObject.tag);
 
         if (hit.collider.CompareTag("Player"))
         {
@@ -113,6 +114,11 @@ public class Enemy : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public Vector3 getPlayerLocation()
+    {
+        return player.transform.localPosition;
     }
     
     public void PushState(IEnemyState state)
@@ -129,8 +135,13 @@ public class Enemy : MonoBehaviour
         stateStack.Peek().Enter();
     }
 
-    public void ClearNavAgentPath()
+    public void ClearNavAgentDestination()
     {
-        navAgent.ResetPath();
+        navAgent.SetDestination(transform.position);
+    }
+
+    public void SetNavAgentDestination(Vector3 destination)
+    {
+        navAgent.SetDestination(destination);
     }
 }
