@@ -31,7 +31,7 @@ public class EnemyPatrolState: IEnemyState
 
         if (enemy.detectPlayer())
         {
-            enemy.PushState(EnemyShootingState(enemy));
+            enemy.PushState(new EnemyShootingState(enemy));
         }
     }
 
