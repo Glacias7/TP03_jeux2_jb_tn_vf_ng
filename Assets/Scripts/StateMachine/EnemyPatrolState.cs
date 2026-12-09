@@ -12,13 +12,6 @@ public class EnemyPatrolState: IEnemyState
         _enemy = enemy;
         _timeUntilNextPatrol = 0f;
     }
-
-    public EnemyPatrolState(Enemy enemy, Vector3 destination)
-    {
-        _enemy = enemy;
-        _timeUntilNextPatrol = 0f;
-        _enemy.SetNavAgentDestination(destination);
-    }
     
     public void Enter()
     {
@@ -35,7 +28,7 @@ public class EnemyPatrolState: IEnemyState
             _timeUntilNextPatrol = 0f;
         }
 
-        if (_enemy.detectPlayer())
+        if (_enemy.DetectPlayer())
         {
             _enemy.PushState(new EnemyShootingState(_enemy));
         }

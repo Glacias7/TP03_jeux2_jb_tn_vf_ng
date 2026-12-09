@@ -5,30 +5,32 @@ public class EnemyShootingState : IEnemyState
 {
     private Enemy _enemy;
     private float _timeUntilNextShot;
-    private float _timeUntilGiveUp;
     public EnemyShootingState(Enemy enemy)
     {
         _enemy = enemy;
-        float _timeUntilNextShot = 0f;
-        float _timeUntilGiveUp = 0f;
+        _timeUntilNextShot = 0f;
     }
     public void Enter()
     {
+        if (!_enemy.DetectPlayer())//When enters shooting with no players in sight, give up shooting entirely(Just to be sure)
+        {
+            _enemy.PopState();
+        }
     }
 
     public void Update()
     {
-        _timeUntilGiveUp += Time.deltaTime;
+        _timeUntilNextShot += Time.deltaTime;
 
         _enemy.FacePlayer();
-        if (!_enemy.detectPlayer())
+        if (!_enemy.DetectPlayer())
         {
-            _enemy.PushState(new EnemyChaseState(_enemy, _enemy.getPlayerLocation()));
+            _enemy.PushState(new EnemyChaseState(_enemy, _enemy.GetPlayerLocation()));
         }
 
-        if (_timeUntilGiveUp >= _enemy.giveUpTime)
+        if (_timeUntilNextShot >= _enemy.randomShootMaxTime)
         {
-            _enemy.PopState();
+            _enemy.Shoot();
         }
     }
 
