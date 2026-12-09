@@ -24,6 +24,17 @@ public class Finder
         }
     }
 
+    private static PauseController pauseController;
+    public static PauseController PauseController
+    {
+        get
+        {
+            if (pauseController == null)
+                pauseController = GetWithTag<PauseController>("GameController");
+            return pauseController;
+        }
+    }
+
     private static Player player;
     public static Player Player
     {

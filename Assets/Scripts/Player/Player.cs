@@ -38,6 +38,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (Finder.PauseController.IsPaused) return;
         UpdatePlayerLook();
         UpdatePlayerMove();
 
@@ -85,6 +86,11 @@ public class Player : MonoBehaviour
         velocity = moveInput * moveSpeed;
 
         rigidbody.linearVelocity = velocity;
+    }
+
+    public Vector2 GetVelocity()
+    {
+        return rigidbody.linearVelocity;
     }
 
     private void Reloading()
