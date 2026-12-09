@@ -31,6 +31,7 @@ public class EnemyShootingState : IEnemyState
         if (_timeUntilNextShot >= _enemy.randomShootMaxTime)
         {
             _enemy.Shoot();
+            _timeUntilNextShot = 0f;
         }
     }
 

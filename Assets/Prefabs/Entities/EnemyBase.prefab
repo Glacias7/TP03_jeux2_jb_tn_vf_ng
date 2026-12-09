@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5950998784387556484}
   m_Layer: 2
-  m_Name: GameObject
+  m_Name: EnemyProjectileSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1716727628752207031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.3, y: -0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -82,13 +82,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   currentState: 
   maxPatrolDistance: 5
+  detectionDistance: 5
   patrolWaitTime: 3
   giveUpTime: 5
-  detectionDistance: 5
+  randomShootMaxTime: 1
   initialSpeed: 1
   initialAccel: 1
-  ChaseSpeed: 4
-  ChaseAccel: 5
+  chaseSpeed: 0
+  chaseAccel: 0
   bulletSpeed: 1
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
