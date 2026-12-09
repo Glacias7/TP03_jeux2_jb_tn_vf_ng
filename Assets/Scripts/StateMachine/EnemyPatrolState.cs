@@ -1,42 +1,41 @@
 ﻿
-using System.Collections;
 using StateMachine;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class EnemyPatrolState: IEnemyState
 {
-    private Enemy enemy;
-    private float timeUntilNextPatrol;
+    private Enemy _enemy;
+    private float _timeUntilNextPatrol;
 
     public EnemyPatrolState(Enemy enemy)
     {
-        this.enemy = enemy;
-        timeUntilNextPatrol = 0f;
+        _enemy = enemy;
+        _timeUntilNextPatrol = 0f;
     }
     
     public void Enter()
     {
-        enemy.GetRandomDestination();
+        _enemy.GetRandomDestination();
+        _enemy.SetNavAgentPatrolSpeed();
     }
 
     public void Update()
     {
-        timeUntilNextPatrol += Time.deltaTime;
-        if (timeUntilNextPatrol >= enemy.patrolWaitTime)
+        _timeUntilNextPatrol += Time.deltaTime;
+        if (_timeUntilNextPatrol >= _enemy.patrolWaitTime)
         {
-            enemy.GetRandomDestination();
-            timeUntilNextPatrol = 0f;
+            _enemy.GetRandomDestination();
+            _timeUntilNextPatrol = 0f;
         }
 
-        if (enemy.detectPlayer())
+        if (_enemy.DetectPlayer())
         {
-            enemy.PushState(new EnemyShootingState(enemy));
+            _enemy.PushState(new EnemyShootingState(_enemy));
         }
     }
 
     public void Exit()
     {
-        enemy.ClearNavAgentPath();
+        _enemy.ClearNavAgentDestination();
     }
 }

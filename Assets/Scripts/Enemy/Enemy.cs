@@ -10,57 +10,88 @@ public class Enemy : MonoBehaviour
     //Behaviour
     [SerializeField] private string currentState;
     [SerializeField] private float maxPatrolDistance;
-    [SerializeField] public float patrolWaitTime;
     [SerializeField] private float detectionDistance;
+    [SerializeField] public float patrolWaitTime;
+    [SerializeField] public float giveUpTime;
+    [SerializeField] public float randomShootMaxTime;
     [Header("Speeds")]
     [SerializeField] private float initialSpeed;
     [SerializeField] private float initialAccel;
-    [SerializeField] private float ChaseSpeed;
-    [SerializeField] private float ChaseAccel;
+    [SerializeField] private float chaseSpeed;
+    [SerializeField] private float chaseAccel;
+    [Header("Bullets")]
+    [SerializeField] private float bulletSpeed;
     
-    private NavMeshAgent navAgent;
-    private Stack<IEnemyState> stateStack;
+    private NavMeshAgent _navAgent;
+    private Stack<IEnemyState> _stateStack;
+    private GameObject _player;
+    private Rigidbody2D _playerRigidBody2D;
+    private GameObject _projectileSpawnPoint;
 
     private void Awake()
     {
-        navAgent = GetComponent<NavMeshAgent>();
-        navAgent.updateRotation = false;
-        navAgent.updateUpAxis = false;
-        navAgent.speed = initialSpeed;
-        navAgent.acceleration = initialAccel;
+        _navAgent = GetComponent<NavMeshAgent>();
+        _navAgent.updateRotation = false;
+        _navAgent.updateUpAxis = false;
+        _navAgent.speed = initialSpeed;
+        _navAgent.acceleration = initialAccel;
         
-        stateStack = new Stack<IEnemyState>();
-        stateStack.Push(new EnemyPatrolState(this));
-        stateStack.Peek().Enter();
+        _stateStack = new Stack<IEnemyState>();
+        _stateStack.Push(new EnemyPatrolState(this));
+        _stateStack.Peek().Enter();
+        _player = GameObject.Find("Player");
+        _playerRigidBody2D = _player.GetComponent<Rigidbody2D>();
+        _projectileSpawnPoint = GameObject.Find("EnemyProjectileSpawnPoint");
     }
 
     private void Update()
     {
-        currentState = stateStack.Peek().ToString();
-        stateStack.Peek().Update();
+        currentState = _stateStack.Peek().ToString();
+        _stateStack.Peek().Update();
         FaceMovementDirection();
     }
 
     public void SetNavAgentChaseSpeed()
     {
-        navAgent.speed = 4;
-        navAgent.acceleration = 5;
+        _navAgent.speed = 4;
+        _navAgent.acceleration = 5;
     }
 
     public void SetNavAgentPatrolSpeed()
     {
-        navAgent.speed = initialSpeed;
-        navAgent.acceleration = initialAccel;
+        _navAgent.speed = initialSpeed;
+        _navAgent.acceleration = initialAccel;
+    }
+
+    public void Shoot()
+    {
+        ObjectPools.Bullet.Place(_projectileSpawnPoint.transform.position, _projectileSpawnPoint.transform.rotation);
     }
 
     private void FaceMovementDirection()
     {
         //Aidé par Claude.ai
-        Vector2 vel = navAgent.velocity;
+        Vector2 vel = _navAgent.velocity;
         if (vel.sqrMagnitude < 0.01f) return;
 
         float angle = Mathf.Atan2(vel.y, vel.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+    
+    //https://discussions.unity.com/t/2d-ai-how-to-get-the-ai-to-aim-ahead-of-its-target/137441/2
+    //Vitesse de rotation (RotateTowards) avec Claude.ai
+    public void FacePlayer()
+    {
+        Vector2 targetPos = _player.transform.position;
+        Vector2 targetVel = _playerRigidBody2D.linearVelocity / 10;
+          
+        float distance = ((Vector3)targetPos-transform.position).magnitude;
+        Vector3 leadPos = targetPos + (distance/bulletSpeed)*targetVel;
+
+        Vector2 direction = leadPos - transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 1.5f);
     }
 
     //https://www.reddit.com/r/Unity3D/comments/2vatyd/methods_of_returning_a_random_position_on_a/
@@ -73,18 +104,18 @@ public class Enemy : MonoBehaviour
         if (NavMesh.SamplePosition(direction, out hit, Random.Range(0f, maxPatrolDistance), 1))
         {
             Vector3 destination = hit.position;
-            navAgent.SetDestination(destination);
+            _navAgent.SetDestination(destination);
         }
     }
     //https://medium.com/@youngchae.depriest/detecting-objects-using-2d-raycasting-in-unity-40cfa9c79234
-    public bool detectPlayer()
+    public bool DetectPlayer()
     {
-        Vector2 playerPosition = GameObject.Find("Player").transform.localPosition;
+        Vector2 playerPosition = _player.transform.localPosition;
         float distance = Vector2.Distance(transform.position, playerPosition);
         Vector2 direction = playerPosition - (Vector2)transform.position;
         
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance, LayerMask.GetMask("Player", "Wall"));
-        Debug.Log(hit.collider.gameObject.tag);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance, 
+            LayerMask.GetMask("Player", "Wall"));
 
         if (hit.collider.CompareTag("Player"))
         {
@@ -93,23 +124,33 @@ public class Enemy : MonoBehaviour
         }
         return false;
     }
+
+    public Vector3 GetPlayerLocation()
+    {
+        return _player.transform.position;
+    }
     
     public void PushState(IEnemyState state)
     {
-        stateStack.Peek().Exit();
-        stateStack.Push(state);
-        stateStack.Peek().Enter();
+        _stateStack.Peek().Exit();
+        _stateStack.Push(state);
+        _stateStack.Peek().Enter();
     }
     
     public void PopState()
     {
-        stateStack.Peek().Exit();
-        stateStack.Pop();
-        stateStack.Peek().Enter();
+        _stateStack.Peek().Exit();
+        _stateStack.Pop();
+        _stateStack.Peek().Enter();
     }
 
-    public void ClearNavAgentPath()
+    public void ClearNavAgentDestination()
     {
-        navAgent.ResetPath();
+        _navAgent.SetDestination(transform.position);
+    }
+
+    public void SetNavAgentDestination(Vector3 destination)
+    {
+        _navAgent.SetDestination(destination);
     }
 }

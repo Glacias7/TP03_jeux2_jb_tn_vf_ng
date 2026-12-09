@@ -24,6 +24,28 @@ public class Finder
         }
     }
 
+    private static PauseController pauseController;
+    public static PauseController PauseController
+    {
+        get
+        {
+            if (pauseController == null)
+                pauseController = GetWithTag<PauseController>("GameController");
+            return pauseController;
+        }
+    }
+
+    private static Player player;
+    public static Player Player
+    {
+        get
+        {
+            if (player == null)
+                player = GetWithTag<Player>("Player");
+            return player;
+        }
+    }
+
     private static T GetWithTag<T>(string tag) where T : class
     {
         var gameObject = GameObject.FindWithTag(tag);
