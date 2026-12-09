@@ -4,8 +4,7 @@ public class MainMenuController : MonoBehaviour
 {
     public void OnPlayButtonClicked()
     {
-        //TODO
-        //Ajouter la fonction pour charger le premier niveau.
+        Finder.AppController.LoadLevel1();
     }
 
     public void OnExitButtonClicked()

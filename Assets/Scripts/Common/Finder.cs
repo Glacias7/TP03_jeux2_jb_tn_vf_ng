@@ -19,7 +19,7 @@ public class Finder
         get
         {
             if (appController == null)
-                appController = AddOrGetWithTag<AppController>("AppController");
+                appController = Object.FindAnyObjectByType<AppController>();
             return appController;
         }
     }
@@ -40,16 +40,5 @@ public class Finder
         var gameObject = GameObject.FindWithTag(tag);
         if (gameObject == null) return null;
         return gameObject.GetComponent<T>();
-    }
-
-    private static T AddOrGetWithTag<T>(string tag) where T : Component
-    {
-        var gameObject = GameObject.FindWithTag(tag);
-        if (gameObject == null) gameObject = new GameObject { tag = tag };
-
-        var component = gameObject.GetComponent<T>();
-        if (component == null) component = gameObject.AddComponent<T>();
-
-        return component;
     }
 }

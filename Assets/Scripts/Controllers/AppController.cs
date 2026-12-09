@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,14 +9,14 @@ public class AppController : MonoBehaviour
 
     private void Awake()
     {
-        if(instance == null)
+        if(instance != null)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
         else
         {
             instance = this;
-            DontDestroyOnLoad(this.gameObject);
+            DontDestroyOnLoad(gameObject);
         }
     }
 
@@ -40,6 +41,7 @@ public class AppController : MonoBehaviour
     {
         IEnumerator Load()
         {
+            Debug.Log("Attempting to load scene");
             yield return SceneManager.LoadSceneAsync("Level1", LoadSceneMode.Single);
         }
         StartCoroutine(Load());
