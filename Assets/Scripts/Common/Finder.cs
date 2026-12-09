@@ -24,6 +24,17 @@ public class Finder
         }
     }
 
+    private static Player player;
+    public static Player Player
+    {
+        get
+        {
+            if (player == null)
+                player = GetWithTag<Player>("Player");
+            return player;
+        }
+    }
+
     private static T GetWithTag<T>(string tag) where T : class
     {
         var gameObject = GameObject.FindWithTag(tag);
