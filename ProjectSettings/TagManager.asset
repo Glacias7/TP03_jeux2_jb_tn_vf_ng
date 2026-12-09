@@ -14,7 +14,7 @@ TagManager:
   - UI
   - Wall
   - Player
-  - 
+  - Floor
   - 
   - 
   - 
@@ -50,6 +50,9 @@ TagManager:
     locked: 0
   - name: Character
     uniqueID: 242841665
+    locked: 0
+  - name: Foreground 2
+    uniqueID: 1705518393
     locked: 0
   - name: Player
     uniqueID: 3678790567

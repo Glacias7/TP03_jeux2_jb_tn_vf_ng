@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,14 +9,14 @@ public class AppController : MonoBehaviour
 
     private void Awake()
     {
-        if(instance == null)
+        if(instance != null)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
         else
         {
             instance = this;
-            DontDestroyOnLoad(this.gameObject);
+            DontDestroyOnLoad(gameObject);
         }
     }
 
@@ -23,7 +24,7 @@ public class AppController : MonoBehaviour
     {
         if (!SceneManager.GetSceneByName("MainMenu").isLoaded)
         {
-            LoadMainMenu();
+            LoadLevel2();
         }
     }
 
@@ -34,7 +35,52 @@ public class AppController : MonoBehaviour
             yield return SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Single);
         }
         StartCoroutine(Load());
+    }
 
+    public void LoadLevel1()
+    {
+        IEnumerator Load()
+        {
+            Debug.Log("Attempting to load scene");
+            yield return SceneManager.LoadSceneAsync("Level1", LoadSceneMode.Single);
+        }
+        StartCoroutine(Load());
+    }
+
+    public void LoadLevel2()
+    {
+        IEnumerator Load()
+        {
+            yield return SceneManager.LoadSceneAsync("Level2", LoadSceneMode.Single);
+        }
+        StartCoroutine(Load());
+    }
+
+    public void LoadLevel3()
+    {
+        IEnumerator Load()
+        {
+            yield return SceneManager.LoadSceneAsync("Level3", LoadSceneMode.Single);
+        }
+        StartCoroutine(Load());
+    }
+
+    public void LoadLevel4()
+    {
+        IEnumerator Load()
+        {
+            yield return SceneManager.LoadSceneAsync("Level4", LoadSceneMode.Single);
+        }
+        StartCoroutine(Load());
+    }
+
+    public void LoadCredits()
+    {
+        IEnumerator Load()
+        {
+            yield return SceneManager.LoadSceneAsync("Credits", LoadSceneMode.Single);
+        }
+        StartCoroutine(Load());
     }
 
     public void Exit()
