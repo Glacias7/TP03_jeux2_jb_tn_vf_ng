@@ -38,6 +38,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (Finder.PauseController.IsPaused) return;
         UpdatePlayerLook();
         UpdatePlayerMove();
 
