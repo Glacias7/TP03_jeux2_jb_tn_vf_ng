@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IHurtable
 {
     [Header("Stats")]
     [SerializeField] private float moveSpeed = 5f;
@@ -22,6 +22,7 @@ public class Player : MonoBehaviour
     private AudioSource audioSource;
 
     private bool isReloading = false;
+    private bool isAlive = true;
     private int bulletsAvailable;
     private Rigidbody2D rigidbody;
     private GameObject projectileSpawnPoint;
@@ -38,7 +39,14 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (!isAlive)
+        {
+            rigidbody.linearVelocity = Vector2.zero;
+            return;
+        }
+        
         if (Finder.PauseController.IsPaused) return;
+
         UpdatePlayerLook();
         UpdatePlayerMove();
 
@@ -63,6 +71,8 @@ public class Player : MonoBehaviour
         if (Gamepad.all.Count > 0)
         {
             // Rotate with gamepad
+            if (lookInput.sqrMagnitude < 0.01f) return;
+
             rotation = Mathf.Atan2(lookInput.y, lookInput.x);
         }
         else
@@ -109,5 +119,21 @@ public class Player : MonoBehaviour
         }
 
         StartCoroutine(Routine());
+    }
+
+    public void Hurt()
+    {
+        spriteRenderer.enabled = false;
+        isAlive = false;
+        var anim = ObjectPools.BloodImpactFX.Place(transform.position, transform.rotation);
+        StartCoroutine(GameOver(anim.GetComponent<AnimationController>()));
+    }
+
+    private IEnumerator GameOver(AnimationController anim)
+    {
+        yield return new WaitUntil(() => !anim.playingAnimation);
+
+        // Changer lorsque la gestion des niveau sera faite. Recommencer le niveau actuelle ou du debut?
+        Finder.AppController.LoadLevel2();
     }
 }
