@@ -133,7 +133,7 @@ public class Player : MonoBehaviour, IHurtable
     {
         yield return new WaitUntil(() => !anim.playingAnimation);
 
-        // Changer lorsque la gestion des niveau sera faite. Recommencer le niveau actuelle ou du debut?
-        Finder.AppController.LoadLevel2();
+        // Changer au besoin si on prefere recommencer du debut
+        Finder.AppController.ReloadCurrentScene();
     }
 }
