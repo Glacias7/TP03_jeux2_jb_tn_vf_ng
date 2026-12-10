@@ -1,12 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-public class BulletImpactController : MonoBehaviour
+public class AnimationController : MonoBehaviour
 {
     [SerializeField] private AnimationClip animationClip;
 
     private Animator animator;
     private float animationLength;
+    public bool playingAnimation = false;
 
     void Awake()
     {
@@ -17,6 +18,7 @@ public class BulletImpactController : MonoBehaviour
 
     private void OnEnable()
     {
+        playingAnimation = true;
         animator.Play(animationClip.name);
         StartCoroutine(ReleaseAnimation());
     }
@@ -25,6 +27,7 @@ public class BulletImpactController : MonoBehaviour
     {
         yield return new WaitForSeconds(animationLength);
 
+        playingAnimation = false;
         ObjectPools.BulletImpactFX.Release(this);
     }
 }

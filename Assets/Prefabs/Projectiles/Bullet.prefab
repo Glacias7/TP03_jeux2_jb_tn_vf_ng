@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b609d894e0de8c49938cfedf3f5e79e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  speed: 10
+  speed: 7
   damage: 1
   impactPrefab: {fileID: 4380467414578359254, guid: a2cb408d10dd2a1469c3ea13249dfd9e, type: 3}
 --- !u!61 &9091864171273065411

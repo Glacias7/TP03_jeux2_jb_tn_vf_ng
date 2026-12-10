@@ -5,7 +5,7 @@ using StateMachine;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IHurtable
 {
     //Behaviour
     [SerializeField] private string currentState;
@@ -41,7 +41,7 @@ public class Enemy : MonoBehaviour
         _stateStack.Peek().Enter();
         _player = GameObject.Find("Player");
         _playerRigidBody2D = _player.GetComponent<Rigidbody2D>();
-        _projectileSpawnPoint = GameObject.Find("EnemyProjectileSpawnPoint");
+        _projectileSpawnPoint = transform.Find("EnemyProjectileSpawnPoint").gameObject;
     }
 
     private void Update()
@@ -117,7 +117,7 @@ public class Enemy : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance, 
             LayerMask.GetMask("Player", "Wall"));
 
-        if (hit.collider.CompareTag("Player"))
+        if (hit.collider != null && hit.collider.CompareTag("Player"))
         {
             Debug.DrawRay(transform.position, direction, Color.red);
             return true;
@@ -152,5 +152,11 @@ public class Enemy : MonoBehaviour
     public void SetNavAgentDestination(Vector3 destination)
     {
         _navAgent.SetDestination(destination);
+    }
+
+    public void Hurt()
+    {
+        ObjectPools.BloodImpactFX.Place(transform.position, transform.rotation);
+        ObjectPools.Enemy.Release(this);
     }
 }
