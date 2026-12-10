@@ -41,7 +41,7 @@ public class Enemy : MonoBehaviour, IHurtable
         _stateStack.Peek().Enter();
         _player = GameObject.Find("Player");
         _playerRigidBody2D = _player.GetComponent<Rigidbody2D>();
-        _projectileSpawnPoint = GameObject.Find("EnemyProjectileSpawnPoint");
+        _projectileSpawnPoint = transform.Find("EnemyProjectileSpawnPoint").gameObject;
     }
 
     private void Update()
