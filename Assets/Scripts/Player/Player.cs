@@ -34,7 +34,7 @@ public class Player : MonoBehaviour, IHurtable
         rigidbody = GetComponent<Rigidbody2D>();
         audioSource = gameObject.AddComponent<AudioSource>();
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
-        projectileSpawnPoint = transform.Find("ProjectileSpawnPoint").gameObject;
+        projectileSpawnPoint = GameObject.Find("ProjectileSpawnPoint");
     }
 
     private void Update()

@@ -42,6 +42,7 @@ public class Enemy : MonoBehaviour, IHurtable
         _player = GameObject.Find("Player");
         _playerRigidBody2D = _player.GetComponent<Rigidbody2D>();
         _projectileSpawnPoint = transform.Find("EnemyProjectileSpawnPoint").gameObject;
+        Finder.GameController.Enemies.Add(this);
     }
 
     private void Update()
@@ -156,7 +157,7 @@ public class Enemy : MonoBehaviour, IHurtable
 
     public void Hurt()
     {
+        Finder.GameController.Enemies.Remove(this);
         ObjectPools.BloodImpactFX.Place(transform.position, transform.rotation);
-        ObjectPools.Enemy.Release(this);
     }
 }

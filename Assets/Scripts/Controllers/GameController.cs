@@ -6,25 +6,7 @@ public class GameController : MonoBehaviour
     private List<Enemy> enemies = new List<Enemy>(0);
     public List<Enemy> Enemies => enemies;
 
-    private static GameController instance;
-
-    private void Awake()
-    {
-        if (instance != null)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-    }
-
-    private void Update()
-    {
-
-    }
+    public bool IsLevelFinished => enemies.Count == 0;
 
     private void OnDestroy()
     {

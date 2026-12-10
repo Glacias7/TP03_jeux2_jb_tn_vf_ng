@@ -41,44 +41,16 @@ public class AppController : MonoBehaviour
     {
         IEnumerator Load()
         {
-            Debug.Log("Attempting to load scene");
             yield return SceneManager.LoadSceneAsync("Level1", LoadSceneMode.Single);
         }
         StartCoroutine(Load());
     }
 
-    public void LoadLevel2()
+    public void LoadNextLevel(string level)
     {
         IEnumerator Load()
         {
-            yield return SceneManager.LoadSceneAsync("Level2", LoadSceneMode.Single);
-        }
-        StartCoroutine(Load());
-    }
-
-    public void LoadLevel3()
-    {
-        IEnumerator Load()
-        {
-            yield return SceneManager.LoadSceneAsync("Level3", LoadSceneMode.Single);
-        }
-        StartCoroutine(Load());
-    }
-
-    public void LoadLevel4()
-    {
-        IEnumerator Load()
-        {
-            yield return SceneManager.LoadSceneAsync("Level4", LoadSceneMode.Single);
-        }
-        StartCoroutine(Load());
-    }
-
-    public void LoadCredits()
-    {
-        IEnumerator Load()
-        {
-            yield return SceneManager.LoadSceneAsync("Credits", LoadSceneMode.Single);
+            yield return SceneManager.LoadSceneAsync(level, LoadSceneMode.Single);
         }
         StartCoroutine(Load());
     }
