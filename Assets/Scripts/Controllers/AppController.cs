@@ -24,7 +24,7 @@ public class AppController : MonoBehaviour
     {
         if (!SceneManager.GetSceneByName("MainMenu").isLoaded)
         {
-            LoadLevel2();
+            LoadMainMenu();
         }
     }
 
@@ -79,6 +79,15 @@ public class AppController : MonoBehaviour
         IEnumerator Load()
         {
             yield return SceneManager.LoadSceneAsync("Credits", LoadSceneMode.Single);
+        }
+        StartCoroutine(Load());
+    }
+
+    public void ReloadCurrentScene()
+    {
+        IEnumerator Load()
+        {
+            yield return SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex, LoadSceneMode.Single);
         }
         StartCoroutine(Load());
     }
