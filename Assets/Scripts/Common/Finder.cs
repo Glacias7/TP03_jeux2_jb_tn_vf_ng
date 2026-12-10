@@ -13,6 +13,17 @@ public class Finder
         }
     }
 
+    private static GameController gameController;
+    public static GameController GameController
+    {
+        get
+        {
+            if (gameController == null)
+                gameController = Object.FindAnyObjectByType<GameController>();
+            return gameController;
+        }
+    }
+
     private static AppController appController;
     public static AppController AppController
     {
