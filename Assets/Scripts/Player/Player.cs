@@ -133,7 +133,6 @@ public class Player : MonoBehaviour, IHurtable
     {
         yield return new WaitUntil(() => !anim.playingAnimation);
 
-        // Changer au besoin si on prefere recommencer du debut
         Finder.AppController.ReloadCurrentScene();
     }
 }
