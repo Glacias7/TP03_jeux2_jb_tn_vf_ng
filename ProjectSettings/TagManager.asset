@@ -45,6 +45,12 @@ TagManager:
   - name: Ground
     uniqueID: 1517646291
     locked: 0
+  - name: Objects
+    uniqueID: 1913136103
+    locked: 0
+  - name: Appliance
+    uniqueID: 2093002477
+    locked: 0
   - name: Wall
     uniqueID: 278931501
     locked: 0
