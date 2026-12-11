@@ -82,7 +82,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   currentState: 
   maxPatrolDistance: 5
-  detectionDistance: 2.5
+  detectionDistance: 5
   patrolWaitTime: 3
   giveUpTime: 5
   randomShootMaxTime: 1
@@ -191,7 +191,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 242841665
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2925135141089432859, guid: 830e286496f06d943b6e9acd8792d321, type: 3}
