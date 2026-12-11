@@ -21,7 +21,7 @@ public class Enemy : MonoBehaviour, IHurtable
     [SerializeField] private float chaseAccel;
     [Header("Bullets")]
     [SerializeField] private float bulletSpeed;
-    
+
     private NavMeshAgent _navAgent;
     private Stack<IEnemyState> _stateStack;
     private GameObject _player;
@@ -35,7 +35,7 @@ public class Enemy : MonoBehaviour, IHurtable
         _navAgent.updateUpAxis = false;
         _navAgent.speed = initialSpeed;
         _navAgent.acceleration = initialAccel;
-        
+
         _stateStack = new Stack<IEnemyState>();
         _stateStack.Push(new EnemyPatrolState(this));
         _stateStack.Peek().Enter();
@@ -78,16 +78,16 @@ public class Enemy : MonoBehaviour, IHurtable
         float angle = Mathf.Atan2(vel.y, vel.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
-    
+
     //https://discussions.unity.com/t/2d-ai-how-to-get-the-ai-to-aim-ahead-of-its-target/137441/2
     //Vitesse de rotation (RotateTowards) avec Claude.ai
     public void FacePlayer()
     {
         Vector2 targetPos = _player.transform.position;
         Vector2 targetVel = _playerRigidBody2D.linearVelocity / 10;
-          
-        float distance = ((Vector3)targetPos-transform.position).magnitude;
-        Vector3 leadPos = targetPos + (distance/bulletSpeed)*targetVel;
+
+        float distance = ((Vector3)targetPos - transform.position).magnitude;
+        Vector3 leadPos = targetPos + (distance / bulletSpeed) * targetVel;
 
         Vector2 direction = leadPos - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -114,8 +114,8 @@ public class Enemy : MonoBehaviour, IHurtable
         Vector2 playerPosition = _player.transform.localPosition;
         float distance = Vector2.Distance(transform.position, playerPosition);
         Vector2 direction = playerPosition - (Vector2)transform.position;
-        
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance, 
+
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, detectionDistance,
             LayerMask.GetMask("Player", "Wall"));
 
         if (hit.collider != null && hit.collider.CompareTag("Player"))
@@ -130,14 +130,14 @@ public class Enemy : MonoBehaviour, IHurtable
     {
         return _player.transform.position;
     }
-    
+
     public void PushState(IEnemyState state)
     {
         _stateStack.Peek().Exit();
         _stateStack.Push(state);
         _stateStack.Peek().Enter();
     }
-    
+
     public void PopState()
     {
         _stateStack.Peek().Exit();
@@ -159,5 +159,6 @@ public class Enemy : MonoBehaviour, IHurtable
     {
         Finder.GameController.Enemies.Remove(this);
         ObjectPools.BloodImpactFX.Place(transform.position, transform.rotation);
+        gameObject.SetActive(false);
     }
 }
