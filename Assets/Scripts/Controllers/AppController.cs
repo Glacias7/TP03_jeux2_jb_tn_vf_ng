@@ -24,7 +24,7 @@ public class AppController : MonoBehaviour
     {
         if (!SceneManager.GetSceneByName("MainMenu").isLoaded)
         {
-            LoadNextLevel("Level2");
+            LoadNextLevel("MainMenu");
         }
     }
 
