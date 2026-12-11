@@ -28,6 +28,8 @@ public class Player : MonoBehaviour, IHurtable
     private GameObject projectileSpawnPoint;
     private SpriteRenderer spriteRenderer;
 
+    public int NumberBulletsAvailable => bulletsAvailable;
+
     private void Awake()
     {
         bulletsAvailable = bullets;
