@@ -84,12 +84,13 @@ MonoBehaviour:
   maxPatrolDistance: 5
   detectionDistance: 5
   patrolWaitTime: 3
-  giveUpTime: 5
+  giveUpTime: 3
   randomShootMaxTime: 1
   initialSpeed: 1
   initialAccel: 1
-  chaseSpeed: 0
-  chaseAccel: 0
+  chaseSpeed: 3
+  chaseAccel: 5
+  turnSpeed: 0.5
   bulletSpeed: 1
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
@@ -191,7 +192,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 242841665
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2925135141089432859, guid: 830e286496f06d943b6e9acd8792d321, type: 3}

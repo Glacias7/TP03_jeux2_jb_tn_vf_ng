@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour, IHurtable
     [SerializeField] private float initialAccel;
     [SerializeField] private float chaseSpeed;
     [SerializeField] private float chaseAccel;
+    [SerializeField] private float turnSpeed;
     [Header("Bullets")]
     [SerializeField] private float bulletSpeed;
 
@@ -54,8 +55,8 @@ public class Enemy : MonoBehaviour, IHurtable
 
     public void SetNavAgentChaseSpeed()
     {
-        _navAgent.speed = 4;
-        _navAgent.acceleration = 5;
+        _navAgent.speed = chaseSpeed;
+        _navAgent.acceleration = chaseAccel;
     }
 
     public void SetNavAgentPatrolSpeed()
@@ -92,7 +93,7 @@ public class Enemy : MonoBehaviour, IHurtable
         Vector2 direction = leadPos - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, 1.5f);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed);
     }
 
     //https://www.reddit.com/r/Unity3D/comments/2vatyd/methods_of_returning_a_random_position_on_a/
