@@ -36,6 +36,7 @@ public class PauseController : MonoBehaviour
 
     public void Exit()
     {
+        Resume();
         Finder.AppController.LoadMainMenu();
     }
 }
