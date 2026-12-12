@@ -82,7 +82,8 @@ public class Player : MonoBehaviour, IHurtable
             // Rotate with mouse
             //https://gamedevbeginner.com/how-to-convert-the-mouse-position-to-world-space-in-unity-2d-3d/
             var worldPosition = Camera.main.ScreenToWorldPoint(lookInput);
-            rotation = Mathf.Atan2(worldPosition.y - rigidbody.position.y, worldPosition.x - rigidbody.position.x);
+            Vector2 toMouse = worldPosition - transform.position;
+            rotation = Mathf.Atan2(toMouse.y, toMouse.x);
         }
 
         rotation = rotation * Mathf.Rad2Deg;

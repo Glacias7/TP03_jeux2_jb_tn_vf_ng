@@ -93,7 +93,8 @@ public class Enemy : MonoBehaviour, IHurtable
         Vector2 direction = leadPos - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed);
+        float realTurnSpeed = turnSpeed * 100;
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, realTurnSpeed * Time.deltaTime);
     }
 
     //https://www.reddit.com/r/Unity3D/comments/2vatyd/methods_of_returning_a_random_position_on_a/

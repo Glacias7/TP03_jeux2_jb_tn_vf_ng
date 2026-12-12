@@ -89,8 +89,8 @@ MonoBehaviour:
   initialSpeed: 1
   initialAccel: 1
   chaseSpeed: 3
-  chaseAccel: 5
-  turnSpeed: 0.5
+  chaseAccel: 4
+  turnSpeed: 0.96
   bulletSpeed: 1
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
