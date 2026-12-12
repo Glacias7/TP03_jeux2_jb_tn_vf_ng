@@ -85,13 +85,14 @@ MonoBehaviour:
   detectionDistance: 5
   patrolWaitTime: 3
   giveUpTime: 3
-  randomShootMaxTime: 1
+  randomShootMaxTime: 2
   initialSpeed: 1
   initialAccel: 1
   chaseSpeed: 3
   chaseAccel: 4
-  turnSpeed: 0.96
-  bulletSpeed: 1
+  turnSpeed: 0.9
+  bulletSpeed: 0.75
+  aimSpread: 20
 --- !u!60 &5466190355645765774
 PolygonCollider2D:
   m_ObjectHideFlags: 0

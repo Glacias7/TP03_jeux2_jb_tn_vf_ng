@@ -22,6 +22,7 @@ public class Enemy : MonoBehaviour, IHurtable
     [SerializeField] private float turnSpeed;
     [Header("Bullets")]
     [SerializeField] private float bulletSpeed;
+    [SerializeField] private float aimSpread = 8f; 
 
     private NavMeshAgent _navAgent;
     private Stack<IEnemyState> _stateStack;
@@ -67,7 +68,10 @@ public class Enemy : MonoBehaviour, IHurtable
 
     public void Shoot()
     {
-        ObjectPools.Bullet.Place(_projectileSpawnPoint.transform.position, _projectileSpawnPoint.transform.rotation);
+        //Spread aidé avec Claude.ai
+        float error = Random.Range(-aimSpread, aimSpread);
+        Quaternion rot = _projectileSpawnPoint.transform.rotation * Quaternion.Euler(0f, 0f, error);
+        ObjectPools.Bullet.Place(_projectileSpawnPoint.transform.position, rot);
     }
 
     private void FaceMovementDirection()
